@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulaire légal complet</title>
+<style>
+body { font-family: Arial, sans-serif; background:#1a1a1a; color:#f5f5f5; margin:0; padding:20px; text-align:center; }
+h1 { color:#d4af37; }
+form { background:#222; padding:20px; border-radius:12px; max-width:400px; margin:0 auto 20px auto; box-shadow:0 0 15px rgba(212,175,55,0.3); }
+input, button, textarea { width:90%; padding:12px; margin:8px 0; border-radius:8px; border:none; }
+input, textarea { background:#333; color:#f5f5f5; }
+button { background: linear-gradient(45deg,#6a0dad,#d4af37); color:#fff; cursor:pointer; font-weight:bold; transition:0.3s; }
+button:hover { transform:scale(1.05); }
+label { display:block; text-align:left; margin-left:5%; margin-top:10px; font-size:0.9em; }
+</style>
+</head>
+<body>
+
+<h1>💌 Formulaire Réseau Social Légal</h1>
+
+<form id="trainForm">
+  <label>Nom / Prénom <small>(requis)</small></label>
+  <input type="text" placeholder="Nom complet" required>
+  
+  <label>Email <small>(requis)</small></label>
+  <input type="email" placeholder="Email" required>
+  
+  <label>Téléphone <small>(requis)</small></label>
+  <input type="tel" placeholder="Téléphone" required>
+  
+  <label>Message / Commentaire</label>
+  <textarea placeholder="Votre message" rows="3"></textarea>
+  
+  <label>
+    <input type="checkbox" required> J'accepte que mes informations soient stockées pour afficher ma contribution.
+  </label>
+  
+  <button type="submit">Envoyer</button>
+</form>
+
+<script>
+const form = document.getElementById('trainForm');
+
+form.addEventListener('submit', async e=>{
+  e.preventDefault();
+  const data = {
+    nom: form[0].value,
+    email: form[1].value,
+    tel: form[2].value,
+    message: form[3].value,
+    date: new Date().toISOString()
+  };
+  const res = await fetch("/api/addData", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify(data)
+  });
+  const result = await res.json();
+  alert(result.status);
+  form.reset();
+});
+</script>
+
+</body>
+</html>
